@@ -1,132 +1,107 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Playfair+Display:wght@700&family=Space+Grotesk:wght@400;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --background: 0 0% 4%; /* #0a0a0a */
-    --foreground: 0 0% 100%; /* #ffffff */
-
-    --card: 0 0% 4%;
-    --card-foreground: 0 0% 100%;
-
-    --popover: 0 0% 4%;
-    --popover-foreground: 0 0% 100%;
-
-    --primary: 41 49% 59%; /* #C9A962 - Gold */
-    --primary-foreground: 0 0% 4%;
-
-    --secondary: 0 0% 20%; /* #333333 */
-    --secondary-foreground: 0 0% 100%;
-
-    --muted: 0 0% 20%;
-    --muted-foreground: 0 0% 47%; /* #777777 */
-
-    --accent: 41 49% 59%;
-    --accent-foreground: 0 0% 4%;
-
-    --border: 0 0% 20%;
-    --input: 0 0% 20%;
-    --ring: 41 49% 59%;
-
-    --font-heading: 'Playfair Display', serif;
-    --font-structural: 'Space Grotesk', sans-serif;
-    --font-mono: 'IBM Plex Mono', monospace;
-
-    --radius: 0rem; /* Brutalist zero border radius */
-  }
-
-  * {
-    @apply border-border;
-  }
-  
-  body {
-    @apply bg-background text-foreground tracking-wide;
-    font-family: var(--font-structural);
-    -webkit-font-smoothing: antialiased;
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-heading);
-  }
-  
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 24px;
+  }
+  body {
+    @apply bg-ink font-sans text-[17px] leading-relaxed text-bone antialiased;
+    overflow-x: hidden;
+  }
+  :focus-visible {
+    outline: 2px solid theme("colors.sun");
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: theme("colors.flare");
+    color: #0A0A0B;
   }
 }
 
 @layer components {
-  /* Editorial & Structural Typography */
-  .heading-display {
-    @apply font-heading font-bold text-5xl md:text-7xl leading-tight text-foreground;
+  .wrap {
+    @apply mx-auto w-full max-w-[1280px] px-6;
   }
-  
-  .heading-section {
-    @apply font-mono font-semibold text-sm md:text-base text-primary mb-4 tracking-[0.1em] uppercase;
+  .display {
+    @apply font-display leading-[1] tracking-[-0.035em];
+    font-size: clamp(38px, 4.8vw, 72px);
   }
-  
-  .heading-title {
-    @apply font-heading font-bold text-4xl md:text-5xl text-foreground mb-8;
+  .link {
+    @apply text-sun underline underline-offset-[6px] transition-colors hover:text-white;
   }
-
-  .label-mono {
-    @apply font-mono font-semibold text-xs md:text-sm uppercase tracking-widest text-primary mb-2 block;
+  .btn {
+    @apply inline-flex min-h-[52px] items-center justify-center rounded-full px-7 font-medium no-underline transition-colors disabled:cursor-not-allowed disabled:opacity-50;
   }
-
-  .body-mono {
-    @apply font-mono font-normal text-sm md:text-base text-muted-foreground leading-relaxed;
+  .btn-bone {
+    @apply btn bg-bone text-ink hover:bg-white;
   }
-
-  /* Structural Components */
-  .card-brutalist {
-    @apply bg-transparent border border-border p-6 sm:p-8 transition-all duration-300;
+  .btn-flare {
+    @apply btn font-semibold text-ink hover:brightness-110;
+    background-image: var(--grad);
   }
-
-  .card-brutalist:hover {
-    @apply border-primary/50 shadow-[0_10px_40px_-10px_rgba(201,169,98,0.15)];
-  }
-
-  .btn-primary {
-    @apply inline-flex items-center justify-center font-mono font-semibold text-xs uppercase tracking-widest border border-primary bg-primary text-primary-foreground px-6 py-3 transition-colors hover:bg-transparent hover:text-primary disabled:opacity-50;
-  }
-  
-  .btn-outline {
-    @apply inline-flex items-center justify-center font-mono font-semibold text-xs uppercase tracking-widest border border-border bg-transparent text-foreground px-6 py-3 transition-all hover:border-primary hover:text-primary disabled:opacity-50;
-  }
-
-  .nav-link {
-    @apply font-mono text-xs uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors;
-  }
-  .nav-link.active {
-    @apply text-primary font-semibold;
-  }
-
-  /* 3D Shadows for Images */
-  .shadow-3d {
-    @apply shadow-[0_20px_60px_-15px_rgba(0,0,0,0.8)] border border-border/50;
+  .field {
+    @apply w-full rounded-2xl border border-field bg-ink px-5 text-bone placeholder:text-muted;
   }
 }
 
-/* Base custom form input styling for AI Widgets */
-.form-input {
-  @apply w-full bg-background border border-border rounded-none px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-mono transition-shadow;
+/* Sections fade up once as they scroll into view. */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
 }
 
-/* Custom Scrollbar for dark theme */
-::-webkit-scrollbar {
-  width: 10px;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
-::-webkit-scrollbar-track {
-  @apply bg-background;
+/* Colour scheme: one warm gradient, used as text fill, button fill and hairlines. */
+:root {
+  --grad: linear-gradient(90deg, #ffb86b 0%, #ff6a3d 50%, #f0306e 100%);
 }
-
-::-webkit-scrollbar-thumb {
-  @apply bg-border border-[2px] border-solid border-background;
+.font-display {
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
-
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-muted-foreground;
+.grad-text {
+  background-image: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.grad-rule {
+  position: relative;
+}
+.grad-rule::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background-image: linear-gradient(90deg, transparent, #ffb86b 20%, #ff6a3d 50%, #f0306e 80%, transparent);
+}
+/* Faint vertical lines behind the first screen, lit by the gradient and fading out. */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(90deg, rgba(255, 138, 80, 0.1) 0 1px, transparent 1px 96px);
+  -webkit-mask-image: radial-gradient(ellipse at 70% 30%, #000 0%, transparent 70%);
+  mask-image: radial-gradient(ellipse at 70% 30%, #000 0%, transparent 70%);
 }

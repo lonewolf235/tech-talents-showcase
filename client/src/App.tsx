@@ -1,23 +1,30 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { Router, Route } from "wouter";
-import { queryClient } from "@/lib/queryClient";
-import Index from "./pages/Index";
+import Header from "@/components/Header";
+import Hero from "@/components/Hero";
+import Stats from "@/components/Stats";
+import AIShowcase from "@/components/AIShowcase";
+import Projects from "@/components/Projects";
+import TechStack from "@/components/TechStack";
+import Timeline from "@/components/Timeline";
+import Recognition from "@/components/Recognition";
+import Contact from "@/components/Contact";
 
-
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <Router base="/">
-        <Route path="/" component={Index} />
-        {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-      </Router>
-    </TooltipProvider>
-  </QueryClientProvider>
-);
-
-export default App;
+export default function App() {
+  return (
+    <>
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-bone focus:px-4 focus:py-2 focus:text-ink">
+        Skip to content
+      </a>
+      <Header />
+      <main id="main">
+        <Hero />
+        <Stats />
+        <AIShowcase />
+        <Projects />
+        <TechStack />
+        <Timeline />
+        <Recognition />
+      </main>
+      <Contact />
+    </>
+  );
+}

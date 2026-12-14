@@ -107,9 +107,9 @@ Vertical timeline, two entries:
 
 ### Setup
 ```
-VITE_GEMINI_API_KEY=AIzaSyCq7TPI-cRnVZv1BtEayPydKhhSQKbKKXI
+GEMINI_API_KEY=your-key-here
 ```
-Add to `.env.local` (never commit). Add `VITE_GEMINI_API_KEY` to Vercel environment variables for production.
+Add to `.env.local` (never commit). Add `GEMINI_API_KEY` to Vercel environment variables for production.
 
 ### Model to use
 Always use `gemini-2.5-flash`. Do not use Haiku (too weak for cover letter quality) or Opus (too slow/expensive for a portfolio).
@@ -240,7 +240,7 @@ client/
 
 - Do not show broken GitHub links for TCS projects — they are proprietary
 - Do not use `claude-haiku` for the cover letter widget — quality is too low
-- Do not hardcode the API key anywhere — use `import.meta.env.VITE_GEMINI_API_KEY`
+- Do not hardcode the API key anywhere — read `process.env.GEMINI_API_KEY` in the `api/` routes only
 - Do not add heavy 3D libraries (Three.js, etc.) — portfolio must load fast but look and feel should be nearly 3D.
 - Do not add a blog section — keep scope tight
 - Do not use the AI Form Builder as a demo — it is a proprietary TCS product
