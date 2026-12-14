@@ -41,7 +41,11 @@ RECOGNITION:
 - Amazon ML Challenge 2023: Rank 301 / 4,898 teams
 - Publication: "Machine Learning — A New Perspective", IEMPOWER 2022, AIP Publishing (in publication)
 - ML Co-Lead, IEM Coding Club — mentored 300+ students
-- AI/ML Core Member, GDSC IEM — workshops with 210+ participants`;
+- AI/ML Core Member, GDSC IEM — workshops with 210+ participants
+
+ONLINE:
+- Posts ML content on Instagram at instagram.com/themlguy and instagram.com/i_m_prakash_tomar
+- GitHub: github.com/lonewolf235; LinkedIn: linkedin.com/in/lonewolf235`;
 
 const PLAIN = "Reply in plain text with no markdown formatting.";
 

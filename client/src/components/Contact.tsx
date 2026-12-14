@@ -4,6 +4,8 @@ const LINKS = [
   ["GitHub", "https://github.com/lonewolf235"],
   ["LinkedIn", "https://linkedin.com/in/lonewolf235"],
   ["Twitter", "https://twitter.com/_me_Prakash"],
+  ["Instagram", "https://www.instagram.com/i_m_prakash_tomar/"],
+  ["The ML Guy on Instagram", "https://www.instagram.com/themlguy/"],
 ];
 
 export default function Contact() {
