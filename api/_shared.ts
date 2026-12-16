@@ -85,16 +85,34 @@ export const TECHS = ["LangGraph", "LangChain", "MCP", "RAG", "CrewAI", "Guardra
 
 const MODEL = "gemini-2.5-flash";
 
-export function gemini(method: "generateContent" | "streamGenerateContent?alt=sse", system: string, contents: unknown, maxOutputTokens: number) {
-  return fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:${method}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY ?? "" },
-    body: JSON.stringify({
-      system_instruction: { parts: [{ text: system }] },
-      contents,
-      generationConfig: { temperature: 0.7, maxOutputTokens, topP: 0.9 },
-    }),
+// Brief overloads on Google's side. 429 is left out: retrying a rate limit only uses more quota.
+const RETRYABLE = [500, 502, 503, 504];
+const RETRY_DELAYS_MS = [400, 1200];
+
+/** Calls Gemini, retrying brief upstream failures. Returns the last response, or throws if the network fails every time. */
+export async function gemini(method: "generateContent" | "streamGenerateContent?alt=sse", system: string, contents: unknown, maxOutputTokens: number) {
+  const body = JSON.stringify({
+    system_instruction: { parts: [{ text: system }] },
+    contents,
+    generationConfig: { temperature: 0.7, maxOutputTokens, topP: 0.9 },
   });
+  for (let attempt = 0; ; attempt++) {
+    const last = attempt === RETRY_DELAYS_MS.length;
+    try {
+      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:${method}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY ?? "" },
+        body,
+      });
+      if (last || !RETRYABLE.includes(response.status)) return response;
+      console.warn("Gemini retry", attempt + 1, "after status", response.status);
+      await response.body?.cancel();
+    } catch (error) {
+      if (last) throw error;
+      console.warn("Gemini retry", attempt + 1, "after network error", error);
+    }
+    await new Promise((resolve) => setTimeout(resolve, RETRY_DELAYS_MS[attempt]));
+  }
 }
 
 // Minimal request/response shapes shared by Vercel and the Vite dev middleware.
