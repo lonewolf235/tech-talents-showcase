@@ -1,7 +1,7 @@
 import type { Config } from "tailwindcss";
 
 export default {
-  content: ["./client/index.html", "./client/src/**/*.{ts,tsx}"],
+  content: ["./client/index.html", "./client/resources/index.html", "./client/src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {

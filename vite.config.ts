@@ -39,5 +39,15 @@ export default defineConfig({
   plugins: [react(), devApi()],
   resolve: { alias: { "@": path.resolve(root, "client/src") } },
   root: path.resolve(root, "client"),
-  build: { outDir: path.resolve(root, "dist"), emptyOutDir: true },
+  build: {
+    outDir: path.resolve(root, "dist"),
+    emptyOutDir: true,
+    // Two pages: the portfolio at / and the free resources at /resources/.
+    rollupOptions: {
+      input: {
+        main: path.resolve(root, "client/index.html"),
+        resources: path.resolve(root, "client/resources/index.html"),
+      },
+    },
+  },
 });

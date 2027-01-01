@@ -242,7 +242,7 @@ client/
 - Do not use `claude-haiku` for the cover letter widget — quality is too low
 - Do not hardcode the API key anywhere — read `process.env.GEMINI_API_KEY` in the `api/` routes only
 - Do not add heavy 3D libraries (Three.js, etc.) — portfolio must load fast but look and feel should be nearly 3D.
-- Do not add a blog section — keep scope tight
+- Do not add a blog section — keep scope tight. Exception (Prakash, Jan 2027): the `/resources/` page lists the free ML Guy roadmaps, checklists and reels. Its content lives in `client/src/data/resources.ts`; PDFs go in `client/public/downloads/`.
 - Do not use the AI Form Builder as a demo — it is a proprietary TCS product
 
 ---
